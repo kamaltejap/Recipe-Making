@@ -1,0 +1,20 @@
+API Testing Guide
+
+1. Get paginated recipes:
+   GET http://localhost:8080/api/recipes?page=0&limit=10
+
+   Response:
+   {
+     "content": [
+        { "id": 1, "title": "Apple Pie", "calories": 350, "rating": 4.6 }
+     ],
+     "pageable": {...}
+   }
+
+2. Search recipes:
+   GET http://localhost:8080/api/recipes/search?calories=<=400&title=pie&rating=>=4.5
+
+   Response:
+   [
+      { "id": 1, "title": "Apple Pie", "calories": 350, "rating": 4.6 }
+   ]

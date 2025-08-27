@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS recipes (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    cuisine VARCHAR(100),
+    title VARCHAR(255),
+    rating FLOAT,
+    prep_time INT,
+    cook_time INT,
+    total_time INT,
+    description TEXT,
+    nutrients JSON, -- MySQL supports JSON type (from 5.7+)
+    serves VARCHAR(50),
+    calories INT
+);
+
+
+CREATE INDEX idx_recipes_rating_desc ON recipes (rating DESC); -- MySQL 8.0+ allows DESC
+CREATE INDEX idx_recipes_title ON recipes (title);
+CREATE INDEX idx_recipes_cuisine ON recipes (cuisine);
+CREATE INDEX idx_recipes_calories ON recipes (calories);
